@@ -42,6 +42,36 @@ test('mobile menu and system preference with reduced motion', async ({ page }) =
   await expect(page.getByRole('dialog')).not.toBeVisible()
 })
 
+test('section navigation scrolls smoothly and role animation can be paused', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => {
+    const scroll = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function (options) {
+      if (typeof options === 'object')
+        document.documentElement.dataset.scrollBehavior = options.behavior
+      scroll.call(this, options)
+    }
+  })
+  await page.getByRole('button', { name: 'Pause role animation' }).click()
+  await expect(page.getByRole('button', { name: 'Resume role animation' })).toBeVisible()
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Skills' })
+    .click()
+  await expect(page.locator('html')).toHaveAttribute('data-scroll-behavior', 'smooth')
+  await expect
+    .poll(() =>
+      page.locator('#skills').evaluate((el) => Math.round(el.getBoundingClientRect().top)),
+    )
+    .toBeLessThan(110)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Lab' })
+    .click()
+  await expect(page.locator('html')).toHaveAttribute('data-scroll-behavior', 'instant')
+})
+
 test('portrait and sanitized résumé are available with the supplied profile links', async ({
   page,
   request,

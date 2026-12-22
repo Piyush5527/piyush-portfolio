@@ -10,8 +10,12 @@ export function RouteEffects() {
     const frame = requestAnimationFrame(() => {
       if (id) {
         const target = document.getElementById(id)
-        target?.scrollIntoView()
         target?.focus({ preventScroll: true })
+        const smooth =
+          previous.current !== null &&
+          navigation !== 'POP' &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        target?.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' })
       } else if (previous.current !== null && previous.current !== location.pathname) {
         if (navigation !== 'POP') window.scrollTo(0, 0)
         document.getElementById('main-content')?.focus({ preventScroll: true })

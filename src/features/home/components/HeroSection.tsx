@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { profile } from '@/content/profile'
 import { ActionLink } from '@/components/shared/ActionLink'
 import { sectionPath } from '@/lib/routes'
+import { RoleLine } from './RoleLine'
 
 export function HeroSection() {
   return (
@@ -18,6 +19,7 @@ export function HeroSection() {
           <div className="mb-5 flex flex-col gap-1 sm:mb-7">
             <p className="text-xl font-semibold tracking-tight text-foreground">{profile.name}</p>
             <p className="text-sm font-medium text-primary sm:text-base">{profile.role}</p>
+            <RoleLine />
           </div>
           <h1
             id="hero-heading"

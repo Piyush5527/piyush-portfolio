@@ -13,12 +13,14 @@ export function LabSection() {
           </div>
           <div>
             <p className="text-sm font-medium text-primary">Currently learning</p>
-            <h3 className="mt-1 text-xl font-[630] tracking-tight">{skills[2].skills[0]}</h3>
+            <h3 className="mt-1 text-xl font-[630] tracking-tight">
+              {skills[2].skills.join(' · ')}
+            </h3>
           </div>
         </div>
         <p className="max-w-[64ch] leading-relaxed text-muted-foreground">
-          Exploring the foundations of container orchestration and Kubernetes outside my production
-          work.
+          Exploring container orchestration with Kubernetes, Google Cloud Platform (GCP), and Oracle
+          Cloud Infrastructure (OCI) outside my production work.
         </p>
       </article>
     </section>

@@ -26,5 +26,5 @@ export const skills = [
       'Docker',
     ],
   },
-  { name: 'Currently learning', level: 'learning', skills: ['Kubernetes (fundamentals)'] },
+  { name: 'Currently learning', level: 'learning', skills: ['Kubernetes', 'GCP', 'OCI'] },
 ] satisfies readonly SkillGroup[]
