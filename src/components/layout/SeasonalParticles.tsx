@@ -1,5 +1,5 @@
 import { useRef, type CSSProperties } from 'react'
-import { seasonForMonth } from '@/lib/season'
+import type { Season } from '@/lib/season'
 import { useParticleInteraction } from '@/hooks/useParticleInteraction'
 
 function seededFraction(seed: number) {
@@ -7,9 +7,8 @@ function seededFraction(seed: number) {
   return value - Math.floor(value)
 }
 
-export function SeasonalParticles({ paused }: { paused: boolean }) {
+export function SeasonalParticles({ paused, season }: { paused: boolean; season: Season }) {
   const layer = useRef<HTMLDivElement>(null)
-  const season = seasonForMonth(new Date().getMonth())
   useParticleInteraction(layer, paused, season)
   if (typeof window === 'undefined') return null
   const count = season === 'summer' || season === 'autumn' ? 18 : 28

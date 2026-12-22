@@ -6,13 +6,21 @@ import { DesktopNav } from './DesktopNav'
 import { MobileNav } from './MobileNav'
 import { ThemeToggle } from '@/components/shared/ThemeToggle'
 import { ParticleToggle } from '@/components/shared/ParticleToggle'
+import { SeasonSelector } from '@/components/shared/SeasonSelector'
+import type { Season, SeasonMode } from '@/lib/season'
 
 export function SiteHeader({
   particlesPaused,
   onToggleParticles,
+  seasonMode,
+  season,
+  onChangeSeason,
 }: {
   particlesPaused: boolean
   onToggleParticles: () => void
+  seasonMode: SeasonMode
+  season: Season
+  onChangeSeason: (mode: SeasonMode) => void
 }) {
   const { pathname } = useLocation()
   const active = useActiveSection(pathname === '/')
@@ -27,7 +35,10 @@ export function SiteHeader({
         </Link>
         <div className="flex shrink-0 items-center gap-1 lg:gap-6">
           <DesktopNav active={active} />
-          <ParticleToggle paused={particlesPaused} onToggle={onToggleParticles} />
+          <div className="flex items-center gap-0.5 motion-reduce:hidden">
+            <SeasonSelector mode={seasonMode} season={season} onChange={onChangeSeason} />
+            <ParticleToggle paused={particlesPaused} onToggle={onToggleParticles} />
+          </div>
           <ThemeToggle />
           <MobileNav />
         </div>

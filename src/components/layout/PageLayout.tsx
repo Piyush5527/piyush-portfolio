@@ -4,8 +4,10 @@ import { SiteFooter } from './SiteFooter'
 import { RouteEffects } from './RouteEffects'
 import { useState } from 'react'
 import { SeasonalParticles } from './SeasonalParticles'
+import { useSeasonPreference } from '@/hooks/useSeasonPreference'
 
 export function PageLayout() {
+  const { mode, season, selectMode } = useSeasonPreference()
   const [particlesPaused, setParticlesPaused] = useState(() => {
     try {
       return (
@@ -29,14 +31,20 @@ export function PageLayout() {
 
   return (
     <div className="relative isolate flex min-h-dvh flex-col">
-      <SeasonalParticles paused={particlesPaused} />
+      <SeasonalParticles key={season} paused={particlesPaused} season={season} />
       <a
         href="#main-content"
         className="sr-only z-50 rounded-md bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         Skip to content
       </a>
-      <SiteHeader particlesPaused={particlesPaused} onToggleParticles={toggleParticles} />
+      <SiteHeader
+        particlesPaused={particlesPaused}
+        onToggleParticles={toggleParticles}
+        seasonMode={mode}
+        season={season}
+        onChangeSeason={selectMode}
+      />
       <RouteEffects />
       <main id="main-content" tabIndex={-1} className="relative z-10 flex-1 outline-none">
         <Outlet />

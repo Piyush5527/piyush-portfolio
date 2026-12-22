@@ -101,6 +101,45 @@ test('seasonal effects change by month and the stop preference persists', async 
   await expect(page.locator('.seasonal-particles')).toBeHidden()
 })
 
+test('season selector switches effects, retains preferences and restores automatic mode', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.clock.setFixedTime(new Date(2026, 11, 15))
+  await page.goto('/')
+  const selector = page.getByRole('button', { name: /Choose season/ })
+  const layer = page.locator('.seasonal-particles')
+  await expect(selector).toHaveAccessibleName(/Auto · Winter/)
+  for (const [label, season] of [
+    ['Summer · Sunlight', 'summer'],
+    ['Rainy season · Rain', 'rainy'],
+    ['Autumn · Leaves', 'autumn'],
+    ['Winter · Snow', 'winter'],
+  ] as const) {
+    await selector.click()
+    await page.getByRole('menuitemradio', { name: label }).click()
+    await expect(layer).toHaveAttribute('data-season', season)
+    await expect(selector).toHaveAccessibleName(`Choose season (${label})`)
+  }
+  await page.getByRole('button', { name: 'Stop seasonal particles' }).click()
+  await selector.click()
+  await page.getByRole('menuitemradio', { name: 'Summer · Sunlight' }).click()
+  await page.reload()
+  await expect(layer).toHaveAttribute('data-season', 'summer')
+  await expect(layer).toHaveAttribute('data-paused', 'true')
+  await selector.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('menuitemradio', { name: 'Summer · Sunlight' })).toBeChecked()
+  await page.getByRole('menuitemradio', { name: /Auto/ }).click()
+  await expect(layer).toHaveAttribute('data-season', 'winter')
+  await page.getByRole('button', { name: 'Start seasonal particles' }).click()
+  await expect(layer).toHaveAttribute('data-paused', 'false')
+  await page.clock.setFixedTime(new Date(2027, 6, 15))
+  await page.reload()
+  await expect(layer).toHaveAttribute('data-season', 'rainy')
+  await expect(selector).toHaveAccessibleName(/Auto · Rainy season/)
+})
+
 test('snow, rain and leaves respond to pointer repulsion and attraction, and sunlight casts a shadow', async ({
   page,
 }) => {
