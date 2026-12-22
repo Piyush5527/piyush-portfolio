@@ -1,15 +1,10 @@
 import { useEffect, type RefObject } from 'react'
-import type { Season } from '@/lib/season'
 
 const radius = 150
 
-export function useParticleInteraction(
-  layer: RefObject<HTMLDivElement | null>,
-  paused: boolean,
-  season: Season,
-) {
+export function useParticleInteraction(layer: RefObject<HTMLDivElement | null>, paused: boolean) {
   useEffect(() => {
-    if (paused || season === 'summer' || !layer.current) return
+    if (paused || !layer.current) return
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const particles = Array.from(
       layer.current.querySelectorAll<HTMLElement>('.seasonal-particle'),
@@ -128,5 +123,5 @@ export function useParticleInteraction(
       document.removeEventListener('visibilitychange', reset)
       reducedMotion.removeEventListener('change', reset)
     }
-  }, [layer, paused, season])
+  }, [layer, paused])
 }

@@ -75,8 +75,6 @@ test('section navigation scrolls smoothly and role animation can be paused', asy
 test('seasonal effects change by month and the stop preference persists', async ({ page }) => {
   for (const [month, season] of [
     [0, 'winter'],
-    [3, 'summer'],
-    [6, 'rainy'],
     [10, 'autumn'],
   ] as const) {
     await page.clock.setFixedTime(new Date(2026, month, 15))
@@ -101,50 +99,34 @@ test('seasonal effects change by month and the stop preference persists', async 
   await expect(page.locator('.seasonal-particles')).toBeHidden()
 })
 
-test('season selector switches effects, retains preferences and restores automatic mode', async ({
+test('only autumn and winter have particles, automatically, regardless of an old season selection', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
+  await page.addInitScript(() => localStorage.setItem('portfolio-season-mode', 'summer'))
   await page.clock.setFixedTime(new Date(2026, 11, 15))
   await page.goto('/')
-  const selector = page.getByRole('button', { name: /Choose season/ })
   const layer = page.locator('.seasonal-particles')
-  await expect(selector).toHaveAccessibleName(/Auto · Winter/)
-  for (const [label, season] of [
-    ['Summer · Sunlight', 'summer'],
-    ['Rainy season · Rain', 'rainy'],
-    ['Autumn · Leaves', 'autumn'],
-    ['Winter · Snow', 'winter'],
-  ] as const) {
-    await selector.click()
-    await page.getByRole('menuitemradio', { name: label }).click()
-    await expect(layer).toHaveAttribute('data-season', season)
-    await expect(selector).toHaveAccessibleName(`Choose season (${label})`)
-  }
-  await page.getByRole('button', { name: 'Stop seasonal particles' }).click()
-  await selector.click()
-  await page.getByRole('menuitemradio', { name: 'Summer · Sunlight' }).click()
-  await page.reload()
-  await expect(layer).toHaveAttribute('data-season', 'summer')
-  await expect(layer).toHaveAttribute('data-paused', 'true')
-  await selector.focus()
-  await page.keyboard.press('Enter')
-  await expect(page.getByRole('menuitemradio', { name: 'Summer · Sunlight' })).toBeChecked()
-  await page.getByRole('menuitemradio', { name: /Auto/ }).click()
   await expect(layer).toHaveAttribute('data-season', 'winter')
+  await expect(page.getByRole('button', { name: /Choose season/ })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Stop seasonal particles' }).click()
+  for (const month of [3, 6]) {
+    await page.clock.setFixedTime(new Date(2027, month, 15))
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await expect(layer).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /seasonal particles/ })).toHaveCount(0)
+  }
+  await page.clock.setFixedTime(new Date(2027, 9, 15))
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(layer).toHaveAttribute('data-season', 'autumn')
+  await expect(layer).toHaveAttribute('data-paused', 'true')
   await page.getByRole('button', { name: 'Start seasonal particles' }).click()
   await expect(layer).toHaveAttribute('data-paused', 'false')
-  await page.clock.setFixedTime(new Date(2027, 6, 15))
-  await page.reload()
-  await expect(layer).toHaveAttribute('data-season', 'rainy')
-  await expect(selector).toHaveAccessibleName(/Auto · Rainy season/)
 })
 
-test('snow, rain and leaves respond to pointer repulsion and attraction, and sunlight casts a shadow', async ({
-  page,
-}) => {
+test('snow and leaves respond to pointer repulsion and attraction', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  for (const month of [0, 6, 10]) {
+  for (const month of [0, 10]) {
     await page.clock.setFixedTime(new Date(2026, month, 15))
     await page.goto('/')
     await page.locator('.seasonal-particle').first().waitFor()
@@ -191,14 +173,6 @@ test('snow, rain and leaves respond to pointer repulsion and attraction, and sun
       .poll(() => particle.evaluate((element: HTMLElement) => element.style.translate))
       .toBe('')
   }
-  await page.clock.setFixedTime(new Date(2026, 3, 15))
-  await page.goto('/')
-  await expect(page.locator('.seasonal-particles')).toHaveAttribute('data-season', 'summer')
-  const filter = await page
-    .locator('.seasonal-particle')
-    .first()
-    .evaluate((element) => getComputedStyle(element, '::after').filter)
-  expect(filter).toBe('blur(2px)')
 })
 
 test('skills display the core stack, additional groups and learning tracks', async ({ page }) => {
