@@ -118,7 +118,7 @@
   }
 }
 
-/* Decorative, compositor-driven seasonal atmosphere. No layout or pointer interaction. */
+/* Decorative seasonal atmosphere. Pointer responses use independent translation. */
 .seasonal-particle {
   position: absolute;
   top: -24px;
@@ -147,9 +147,24 @@
 }
 .seasonal-particles[data-season='summer'] .seasonal-particle {
   background: #cf9e46;
-  box-shadow: 0 0 7px 2px #cf9e4640;
+  box-shadow: 0 0 14px 4px #dfb65b55;
   top: 5vh;
   animation-name: seasonal-light;
+}
+.seasonal-particles[data-season='summer'] .seasonal-particle::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  width: calc(var(--particle-size) * 2.5);
+  height: calc(var(--particle-size) * 1.25);
+  transform: rotate(-25deg);
+  border-radius: 50%;
+  background: #293645;
+  filter: blur(2px);
+}
+.dark .seasonal-particles[data-season='summer'] .seasonal-particle::after {
+  background: #04090f;
 }
 .seasonal-particles[data-paused='true'] .seasonal-particle {
   animation-play-state: paused;

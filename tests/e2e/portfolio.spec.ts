@@ -101,6 +101,67 @@ test('seasonal effects change by month and the stop preference persists', async 
   await expect(page.locator('.seasonal-particles')).toBeHidden()
 })
 
+test('snow, rain and leaves respond to pointer repulsion and attraction, and sunlight casts a shadow', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  for (const month of [0, 6, 10]) {
+    await page.clock.setFixedTime(new Date(2026, month, 15))
+    await page.goto('/')
+    await page.locator('.seasonal-particle').first().waitFor()
+    const target = await page.locator('.seasonal-particle').evaluateAll((elements) => {
+      for (const element of elements)
+        for (const animation of element.getAnimations()) animation.pause()
+      const index = elements.findIndex((element) => {
+        const rect = element.getBoundingClientRect()
+        return (
+          rect.left > 180 &&
+          rect.right < innerWidth - 80 &&
+          rect.top > 180 &&
+          rect.bottom < innerHeight - 100
+        )
+      })
+      const rect = elements[index].getBoundingClientRect()
+      return { index, x: rect.left + rect.width / 2 - 45, y: rect.top + rect.height / 2 }
+    })
+    const particle = page.locator('.seasonal-particle').nth(target.index)
+    await page.mouse.move(target.x, target.y)
+    await expect
+      .poll(() => particle.evaluate((element: HTMLElement) => parseFloat(element.style.translate)))
+      .toBeGreaterThan(10)
+    await page.evaluate(
+      ({ x, y }) =>
+        window.dispatchEvent(
+          new PointerEvent('pointerdown', {
+            pointerType: 'mouse',
+            button: 0,
+            clientX: x,
+            clientY: y,
+          }),
+        ),
+      target,
+    )
+    await expect
+      .poll(() => particle.evaluate((element: HTMLElement) => parseFloat(element.style.translate)))
+      .toBeLessThan(-5)
+    await page.evaluate(() =>
+      window.dispatchEvent(new PointerEvent('pointerup', { pointerType: 'mouse' })),
+    )
+    await page.mouse.move(0, 0)
+    await expect
+      .poll(() => particle.evaluate((element: HTMLElement) => element.style.translate))
+      .toBe('')
+  }
+  await page.clock.setFixedTime(new Date(2026, 3, 15))
+  await page.goto('/')
+  await expect(page.locator('.seasonal-particles')).toHaveAttribute('data-season', 'summer')
+  const filter = await page
+    .locator('.seasonal-particle')
+    .first()
+    .evaluate((element) => getComputedStyle(element, '::after').filter)
+  expect(filter).toBe('blur(2px)')
+})
+
 test('skills display the core stack, additional groups and learning tracks', async ({ page }) => {
   await page.goto('/#skills')
   const skills = page.locator('#skills')
