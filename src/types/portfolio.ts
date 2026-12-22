@@ -36,7 +36,7 @@ export interface Profile {
   headline: string
   resume?: string
   email?: string
-  portrait?: { src: string; width: number; height: number }
+  portrait?: { src: string; srcSet?: string; width: number; height: number }
   links: readonly ExternalLink[]
 }
 export interface DeploymentInfo {

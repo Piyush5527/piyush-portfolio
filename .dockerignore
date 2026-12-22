@@ -8,6 +8,7 @@ README.md
 test-results
 playwright-report
 coverage
+.taste-skill
 .env
 .env.*
 !.env.example

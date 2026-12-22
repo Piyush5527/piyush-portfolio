@@ -44,7 +44,7 @@ The Playwright suite covers navigation, keyboard behavior, persisted/system them
 
 New published case studies use the typed project contract and shared template. Only approved content should be added to the project data.
 
-The owner can supply an optimized real portrait and approved social links, a professional email and sanitized résumé. Set these optional values in `src/content/profile.ts` and keep approved media in `public/images/` or `public/resume/`. The components render without those fields when absent. The bundled Geist font uses the SIL Open Font License included at `public/geist-license.txt`.
+The owner-supplied portrait, verified résumé profile links and sanitized résumé are configured in `src/content/profile.ts`. Approved media is stored in `public/images/` and `public/resume/`. The downloadable résumé has both email and telephone removed at the owner's request. The self-hosted Public Sans variable font uses the SIL Open Font License included at `public/public-sans-license.txt`.
 
 ## Static hosting configuration
 

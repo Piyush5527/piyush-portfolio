@@ -5,15 +5,15 @@ import { cn } from '@/lib/utils'
 
 export function DesktopNav({ active }: { active: string }) {
   return (
-    <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
+    <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex">
       {site.navigation.map(({ id, label }) => (
         <Link
           key={id}
           to={sectionPath(id)}
           aria-current={active === id ? 'location' : undefined}
           className={cn(
-            'inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground',
-            active === id && 'text-primary',
+            'inline-flex min-h-11 items-center text-base font-medium text-muted-foreground decoration-primary underline-offset-8 hover:text-foreground',
+            active === id && 'text-primary underline',
           )}
         >
           {label}

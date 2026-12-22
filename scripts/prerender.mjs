@@ -3,8 +3,8 @@ import { dirname, join } from 'node:path'
 import { publicPaths, render, site } from '../.prerender/entry-server.js'
 
 const template = await readFile('dist/index.html', 'utf8')
-const latinFont = (await readdir('dist/assets')).find((name) =>
-  /^geist-latin-wght-normal-.*\.woff2$/.test(name),
+const mainFont = (await readdir('dist/assets')).find((name) =>
+  /^public-sans-variable-.*\.woff2$/.test(name),
 )
 const escape = (value) =>
   value
@@ -15,10 +15,10 @@ const escape = (value) =>
 for (const path of [...publicPaths, '/404']) {
   const { html, metadata, person } = render(path)
   const tags = [
-    ...(latinFont
+    ...(mainFont
       ? [
           '<link rel="preload" href="/assets/' +
-            latinFont +
+            mainFont +
             '" as="font" type="font/woff2" crossorigin>',
         ]
       : []),

@@ -41,6 +41,31 @@ test('mobile menu and system preference with reduced motion', async ({ page }) =
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).not.toBeVisible()
 })
+
+test('portrait and sanitized résumé are available with the supplied profile links', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/')
+  const portrait = page.getByRole('img', { name: 'Portrait of Piyush Jain' })
+  await expect(portrait).toBeVisible()
+  await expect(portrait).toHaveAttribute('srcset', /384w.*608w/)
+  await expect
+    .poll(() => portrait.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0)
+  const resume = page.getByRole('link', { name: 'Download résumé' }).first()
+  const path = await resume.getAttribute('href')
+  expect(path).toBe('/resume/piyush-jain-resume.pdf')
+  const response = await request.get(path!)
+  expect(response.ok()).toBe(true)
+  expect(response.headers()['content-type']).toContain('application/pdf')
+  expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-')
+  const profiles = page.getByRole('navigation', { name: 'Professional profiles' })
+  for (const label of ['LinkedIn', 'GitHub', 'LeetCode']) {
+    await expect(profiles.getByRole('link', { name: label })).toHaveAttribute('href', /^https:\/\//)
+  }
+  await expect(page.locator('a[href^="mailto:"], a[href^="tel:"]')).toHaveCount(0)
+})
 for (const width of [320, 360, 390, 720, 768, 1024, 1440]) {
   test('responsive layout at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
@@ -54,6 +79,19 @@ for (const width of [320, 360, 390, 720, 768, 1024, 1440]) {
     }
   })
 }
+
+test('homepage reflows at 320px with enlarged default text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('/')
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '32px'
+  })
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Open navigation' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  )
+})
 
 test('all public case studies survive direct loading and browser history', async ({ page }) => {
   await page.goto('/')

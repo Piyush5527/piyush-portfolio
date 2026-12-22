@@ -11,7 +11,7 @@ export function ThemeToggle() {
       <TooltipTrigger asChild>
         <Button
           variant="ghost"
-          className="size-11"
+          className="size-[44px]"
           size="icon"
           aria-label={label}
           onClick={toggleTheme}

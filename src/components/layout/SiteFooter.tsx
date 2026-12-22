@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
 import { profile } from '@/content/profile'
 import { deployment } from '@/content/site'
 import { PageContainer } from './PageContainer'
@@ -16,7 +15,7 @@ export function SiteFooter() {
           <p className="mt-1">Built with React, TypeScript &amp; shadcn/ui.</p>
           {deployment.verified && deployment.provider && <p>Hosted on {deployment.provider}</p>}
         </div>
-        <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <Link to={sectionPath('work')} className="py-3 hover:text-primary">
             Work
           </Link>
@@ -27,12 +26,11 @@ export function SiteFooter() {
             <a
               key={link.href}
               href={link.href}
-              className="inline-flex items-center gap-1 py-3 hover:text-primary"
+              className="inline-flex items-center py-3 underline-offset-4 hover:text-primary hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >
               {link.label}
-              <ArrowUpRight className="size-3" aria-hidden="true" />
             </a>
           ))}
         </nav>

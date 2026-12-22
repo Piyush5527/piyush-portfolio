@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export function ActionLink({
   to,
@@ -8,15 +9,24 @@ export function ActionLink({
   variant = 'default',
   external = false,
   download = false,
+  className,
 }: {
   to: string
   children: ReactNode
   variant?: 'default' | 'outline' | 'ghost' | 'link'
   external?: boolean
   download?: boolean
+  className?: string
 }) {
   return (
-    <Button asChild variant={variant} className="min-h-11 whitespace-normal">
+    <Button
+      asChild
+      variant={variant}
+      className={cn(
+        'h-auto min-h-12 min-w-0 max-w-full whitespace-normal rounded-[4px] px-4 py-3 text-sm font-semibold',
+        className,
+      )}
+    >
       {external || download || to.startsWith('mailto:') ? (
         <a
           href={to}

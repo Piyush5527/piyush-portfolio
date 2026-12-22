@@ -1,5 +1,27 @@
 # Local implementation and validation — 21 Dec 2026
 
+## Portfolio redesign — 22 Dec 2026
+
+The owner requested the Taste frontend design workflow and supplied a portrait and résumé. The design audit identified an underused right side of the introductory layout, equal-weight project cards, badge-heavy skills, and an inactive contact panel. The revised design uses the supplied portrait, self-hosted Public Sans, warm paper and charcoal surfaces, and a restrained teal accent. The first case study has an expanded editorial treatment, additional work has a compact project index, and the skills and contact sections use clearer labels and actions. Existing case study content, route patterns, theme persistence, keyboard navigation and static hosting behavior are retained.
+
+The three peer references reviewed for information hierarchy were [Brittany Chiang](https://brittanychiang.com/), [Tania Rascia](https://tania.dev/) and [Josh W. Comeau](https://www.joshwcomeau.com/about-josh/). Only general content and layout relationships informed the original design.
+
+The supplied photograph was cropped to 608 × 760 pixels to focus on the owner and exclude surrounding workplace signage. The responsive WebP variants are 34.7 kB at 608px and 21.9 kB at 384px. The original résumé remains outside the repository. A sanitized, searchable one-page PDF removes the email and telephone, retains the original layout and preserves its three professional profile hyperlinks. Its text, link annotations, rendered page and document streams were checked. The LinkedIn, GitHub and LeetCode targets are taken directly from that résumé. The owner explicitly requested that email and phone remain private.
+
+Validation of the redesigned site:
+
+- `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test` (5 passed) and `pnpm build` passed.
+- Playwright passed 17 tests. This includes verified portrait rendering, a valid local PDF response, profile link targets, no email or telephone links, all five case study routes, theme behavior, navigation, 404 recovery, no horizontal overflow at seven viewport widths and a 320px viewport with enlarged 32px text.
+- Axe found zero violations on the home and case study pages in both themes. Primary and muted text contrast on the backgrounds measures 7.05:1 and 6.59:1 in light mode, and 10.40:1 and 9.79:1 in dark mode.
+- Taste's full browser review on the Nginx production preview covered 1440, 390, 1024, 768 and 320px, including enlarged text and reduced motion. The revised layout resolved the initial reflow issue. The three-line headline was retained at typical desktop width to preserve the approved wording, a readable scale and the portrait composition.
+- Reviewed the final homepage and representative case study in desktop and mobile light/dark captures. Adjusted the mobile action grouping, headline wrapping, enlarged-text reflow, project card spacing, timeline border and case study separators.
+- The rebuilt non-root Docker image served the home, published detail, portrait and PDF with HTTP 200 and the missing route with HTTP 404. The local container is available at http://127.0.0.1:18080/.
+- The first mobile Lighthouse run scored 85 performance, with the portrait identified as the largest paint element. Responsive compression and `srcset` reduced the portrait transfer size. The isolated final run scored 95 performance, 100 accessibility and 100 best practices. LCP was 2.3s, CLS 0 and total blocking time 170ms. SEO scored 66 on the intentionally non-indexable local build. The final Chromium smoke check chose the 384px portrait at a 390px viewport, found eight homepage sections and recorded zero console or page errors. The final JavaScript bundle was 128.17 kB gzip on Windows and 128.26 kB gzip in Docker.
+
+The final screenshot captures are in `test-results/playwright/` and the Taste audit overview and full-page comparison are in `.taste-skill/look/final-home/`. Both directories are ignored by Git. Production publication still requires the owner's approval and the verified canonical URL.
+
+## Previous implementation baseline — 21 Dec 2026
+
 Status: P0 portfolio implementation available for owner review on the local Docker preview at http://127.0.0.1:18080/. Publication remains pending explicit owner approval.
 
 ## Milestone record
