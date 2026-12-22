@@ -90,6 +90,9 @@
   section[id] {
     scroll-margin-top: 1rem;
   }
+  section[id]:focus {
+    outline: none;
+  }
   a,
   button {
     @apply transition-colors duration-150;
@@ -112,5 +115,79 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Decorative, compositor-driven seasonal atmosphere. No layout or pointer interaction. */
+.seasonal-particle {
+  position: absolute;
+  top: -24px;
+  left: var(--particle-x);
+  width: var(--particle-size);
+  height: var(--particle-size);
+  border-radius: 50%;
+  opacity: var(--particle-opacity);
+  background: #719ab5;
+  animation: seasonal-fall var(--particle-duration) linear var(--particle-delay) infinite;
+}
+.dark .seasonal-particle {
+  background: #d9edff;
+}
+.seasonal-particles[data-season='autumn'] .seasonal-particle {
+  background: #b77742;
+  height: calc(var(--particle-size) * 1.5);
+  border-radius: 0 75% 0 75%;
+}
+.seasonal-particles[data-season='rainy'] .seasonal-particle {
+  background: #729bbd;
+  width: 1px;
+  height: 12px;
+  border-radius: 2px;
+  animation-name: seasonal-rain;
+}
+.seasonal-particles[data-season='summer'] .seasonal-particle {
+  background: #cf9e46;
+  box-shadow: 0 0 7px 2px #cf9e4640;
+  top: 5vh;
+  animation-name: seasonal-light;
+}
+.seasonal-particles[data-paused='true'] .seasonal-particle {
+  animation-play-state: paused;
+  visibility: hidden;
+}
+
+@keyframes seasonal-fall {
+  from {
+    transform: translate3d(0, -4vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--particle-drift), 106vh, 0) rotate(220deg);
+  }
+}
+@keyframes seasonal-rain {
+  from {
+    transform: translate3d(0, -4vh, 0) rotate(12deg);
+  }
+  to {
+    transform: translate3d(-20vw, 106vh, 0) rotate(12deg);
+  }
+}
+@keyframes seasonal-light {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20%,
+  75% {
+    opacity: var(--particle-opacity);
+  }
+  99% {
+    transform: translate3d(var(--particle-drift), 90vh, 0);
+  }
+}
+@media (max-width: 639px) {
+  .seasonal-particle:nth-child(n + 15) {
+    display: none;
   }
 }

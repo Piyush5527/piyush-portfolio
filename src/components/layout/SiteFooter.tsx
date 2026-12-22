@@ -6,7 +6,7 @@ import { sectionPath } from '@/lib/routes'
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border">
+    <footer className="relative z-10 border-t border-border">
       <PageContainer className="flex flex-col gap-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p>

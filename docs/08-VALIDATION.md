@@ -1,5 +1,12 @@
 # Local implementation and validation — 21 Dec 2026
 
+## Seasonal atmosphere and skills update — 22 Dec 2026
+
+- Subtle decorative CSS particles follow the local calendar: winter snow (December–February), summer sunlight (March–May), rainy season (June–September) and autumn leaves (October–November). The header sparkle button pauses and hides the particles, remembers the preference locally, and respects reduced motion. Particle positions are distributed deterministically and no animation library or network request is required.
+- Skills now have a prominent icon-based primary stack, three logical additional-technology groups, and a distinct learning section. Existing skills and learning status are preserved. The grouping draws on the category-based presentation in [DevDaniels](https://devdaniels.com/), [Kevin Lin](https://www.kevinlinportfolio.com/portfolio) and [Riley Jordan](https://www.rileyj.co.uk/).
+- The browser review inspected hero and skills in both themes plus the mobile skills layout. The final refinements diversify particle starting positions, increase the smaller skill labels, and avoid a distracting focus outline around a programmatically focused section.
+- Six unit tests and all 20 Playwright tests passed, including four simulated seasons, the persistent toggle, reduced motion, grouped skills, 320px enlarged-text reflow and axe checks in both themes. Formatting, lint, typecheck, static build and final Docker build passed. The Docker preview responded at http://127.0.0.1:18080/. Initial JavaScript was approximately 131 kB gzip. The final browser captures for each season and the skills section are in `test-results/seasonal-review/`.
+
 ## Portfolio redesign — 22 Dec 2026
 
 The owner requested the Taste frontend design workflow and supplied a portrait and résumé. The design audit identified an underused right side of the introductory layout, equal-weight project cards, badge-heavy skills, and an inactive contact panel. The revised design uses the supplied portrait, self-hosted Public Sans, warm paper and charcoal surfaces, and a restrained teal accent. The first case study has an expanded editorial treatment, additional work has a compact project index, and the skills and contact sections use clearer labels and actions. Existing case study content, route patterns, theme persistence, keyboard navigation and static hosting behavior are retained.

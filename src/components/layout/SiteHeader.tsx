@@ -5,8 +5,15 @@ import { PageContainer } from './PageContainer'
 import { DesktopNav } from './DesktopNav'
 import { MobileNav } from './MobileNav'
 import { ThemeToggle } from '@/components/shared/ThemeToggle'
+import { ParticleToggle } from '@/components/shared/ParticleToggle'
 
-export function SiteHeader() {
+export function SiteHeader({
+  particlesPaused,
+  onToggleParticles,
+}: {
+  particlesPaused: boolean
+  onToggleParticles: () => void
+}) {
   const { pathname } = useLocation()
   const active = useActiveSection(pathname === '/')
   return (
@@ -20,6 +27,7 @@ export function SiteHeader() {
         </Link>
         <div className="flex shrink-0 items-center gap-1 lg:gap-6">
           <DesktopNav active={active} />
+          <ParticleToggle paused={particlesPaused} onToggle={onToggleParticles} />
           <ThemeToggle />
           <MobileNav />
         </div>

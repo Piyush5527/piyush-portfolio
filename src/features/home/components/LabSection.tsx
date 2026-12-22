@@ -3,6 +3,7 @@ import { SectionHeading } from '@/components/shared/SectionHeading'
 import { skills } from '@/content/skills'
 
 export function LabSection() {
+  const learning = skills.find((group) => group.level === 'learning')
   return (
     <section id="lab" tabIndex={-1} className="section-spacing">
       <SectionHeading title="Engineering lab" />
@@ -14,7 +15,7 @@ export function LabSection() {
           <div>
             <p className="text-sm font-medium text-primary">Currently learning</p>
             <h3 className="mt-1 text-xl font-[630] tracking-tight">
-              {skills[2].skills.join(' · ')}
+              {learning?.skills.join(' · ')}
             </h3>
           </div>
         </div>

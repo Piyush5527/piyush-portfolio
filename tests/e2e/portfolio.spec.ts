@@ -72,6 +72,51 @@ test('section navigation scrolls smoothly and role animation can be paused', asy
   await expect(page.locator('html')).toHaveAttribute('data-scroll-behavior', 'instant')
 })
 
+test('seasonal effects change by month and the stop preference persists', async ({ page }) => {
+  for (const [month, season] of [
+    [0, 'winter'],
+    [3, 'summer'],
+    [6, 'rainy'],
+    [10, 'autumn'],
+  ] as const) {
+    await page.clock.setFixedTime(new Date(2026, month, 15))
+    await page.goto('/')
+    await expect(page.locator('.seasonal-particles')).toHaveAttribute('data-season', season)
+    await expect(page.locator('.seasonal-particle').first()).toHaveCSS(
+      'animation-play-state',
+      'running',
+    )
+  }
+  await page.getByRole('button', { name: 'Stop seasonal particles' }).click()
+  await expect(page.locator('.seasonal-particles')).toHaveAttribute('data-paused', 'true')
+  await expect(page.locator('.seasonal-particle').first()).toHaveCSS(
+    'animation-play-state',
+    'paused',
+  )
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Start seasonal particles' })).toBeVisible()
+  await page.getByRole('button', { name: 'Start seasonal particles' }).click()
+  await expect(page.locator('.seasonal-particles')).toHaveAttribute('data-paused', 'false')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('.seasonal-particles')).toBeHidden()
+})
+
+test('skills display the core stack, additional groups and learning tracks', async ({ page }) => {
+  await page.goto('/#skills')
+  const skills = page.locator('#skills')
+  for (const name of [
+    'Primary stack',
+    'Backend & APIs',
+    'Frontend & mobile',
+    'Data & engineering tools',
+    'Currently learning',
+  ]) {
+    await expect(skills.getByRole('heading', { name, exact: true })).toBeVisible()
+  }
+  for (const name of ['Java', 'React', 'Docker', 'Kubernetes', 'GCP', 'OCI'])
+    await expect(skills.getByText(name, { exact: true })).toBeVisible()
+})
+
 test('portrait and sanitized résumé are available with the supplied profile links', async ({
   page,
   request,
