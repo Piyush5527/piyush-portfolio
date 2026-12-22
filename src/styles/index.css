@@ -119,35 +119,115 @@
 }
 
 /* Decorative seasonal atmosphere. Pointer responses use independent translation. */
+.seasonal-particles {
+  --snow-ink: #47768e;
+  --snow-edge: #769eb7;
+  --snow-highlight: #ffffff;
+  --leaf-light: #bd8243;
+  --leaf-dark: #8d472b;
+  --leaf-vein: #623b24;
+  --rain-ink: #397d9d;
+  --rain-tip: #588da9;
+}
+.dark .seasonal-particles {
+  --snow-ink: #dcf1ff;
+  --snow-edge: #9ec6e8;
+  --snow-highlight: #ffffff;
+  --leaf-light: #e8b26b;
+  --leaf-dark: #c47743;
+  --leaf-vein: #f5c78c;
+  --rain-ink: #82c4e9;
+  --rain-tip: #d5efff;
+}
 .seasonal-particle {
   position: absolute;
-  top: -24px;
+  top: -32px;
   left: var(--particle-x);
   width: var(--particle-size);
   height: var(--particle-size);
   border-radius: 50%;
   opacity: var(--particle-opacity);
-  background: #719ab5;
-  animation: seasonal-fall var(--particle-duration) linear var(--particle-delay) infinite;
+  animation: seasonal-snow var(--particle-duration) linear var(--particle-delay) infinite;
 }
-.dark .seasonal-particle {
-  background: #d9edff;
+.seasonal-particles[data-season='winter'] .seasonal-particle[data-crystal='true'] {
+  color: var(--snow-ink);
+  filter: drop-shadow(0 0 0.65px var(--snow-edge));
+}
+.seasonal-particles[data-season='winter'] .seasonal-particle[data-crystal='false'] {
+  background: radial-gradient(
+    circle at 35% 35%,
+    var(--snow-highlight),
+    var(--snow-edge) 65%,
+    transparent 80%
+  );
 }
 .seasonal-particles[data-season='autumn'] .seasonal-particle {
-  background: #b77742;
-  height: calc(var(--particle-size) * 1.5);
-  border-radius: 0 75% 0 75%;
+  height: calc(var(--particle-size) * 1.4);
+  border-radius: 0;
+  clip-path: polygon(
+    50% 0%,
+    75% 15%,
+    91% 39%,
+    91% 64%,
+    68% 88%,
+    53% 92%,
+    53% 100%,
+    47% 100%,
+    47% 92%,
+    31% 87%,
+    9% 63%,
+    10% 40%,
+    25% 16%
+  );
+  background:
+    linear-gradient(90deg, transparent 47%, var(--leaf-vein) 48% 52%, transparent 53%),
+    repeating-linear-gradient(
+      140deg,
+      transparent 0 4px,
+      color-mix(in srgb, var(--leaf-vein), transparent 78%) 4px 5px,
+      transparent 5px 7px
+    ),
+    linear-gradient(125deg, var(--leaf-light), var(--leaf-dark));
+  animation-name: seasonal-leaves;
+}
+.seasonal-particles[data-season='autumn'] .seasonal-particle:nth-child(3n + 1) {
+  clip-path: polygon(
+    50% 0%,
+    62% 22%,
+    80% 10%,
+    77% 32%,
+    96% 29%,
+    86% 51%,
+    100% 60%,
+    72% 72%,
+    59% 89%,
+    54% 88%,
+    54% 100%,
+    46% 100%,
+    46% 88%,
+    41% 89%,
+    28% 72%,
+    0% 60%,
+    14% 51%,
+    4% 29%,
+    23% 32%,
+    20% 10%,
+    38% 22%
+  );
+  background:
+    linear-gradient(90deg, transparent 46%, var(--leaf-vein) 47% 53%, transparent 54%),
+    linear-gradient(130deg, var(--leaf-dark), var(--leaf-light));
 }
 .seasonal-particles[data-season='rainy'] .seasonal-particle {
-  background: #729bbd;
-  width: 1px;
-  height: 12px;
-  border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, var(--rain-ink) 72%, var(--rain-tip));
+  width: clamp(1.25px, calc(var(--particle-size) * 0.085), 2.5px);
+  height: var(--particle-size);
+  border-radius: 100% 100% 50% 50%;
   animation-name: seasonal-rain;
 }
 .seasonal-particles[data-season='summer'] .seasonal-particle {
-  background: #cf9e46;
-  box-shadow: 0 0 14px 4px #dfb65b55;
+  background: radial-gradient(circle at 35% 30%, #fff4c7, #d4a34c 65%);
+  box-shadow: 0 0 16px 5px #dfb65b66;
   top: 5vh;
   animation-name: seasonal-light;
 }
@@ -171,20 +251,48 @@
   visibility: hidden;
 }
 
-@keyframes seasonal-fall {
-  from {
-    transform: translate3d(0, -4vh, 0) rotate(0deg);
+@keyframes seasonal-snow {
+  0% {
+    transform: translate3d(0, -4vh, 0) rotate(var(--particle-start-angle));
   }
-  to {
-    transform: translate3d(var(--particle-drift), 106vh, 0) rotate(220deg);
+  33% {
+    transform: translate3d(19px, 33vh, 0) rotate(calc(var(--particle-start-angle) + 48deg));
+  }
+  67% {
+    transform: translate3d(-14px, 69vh, 0) rotate(calc(var(--particle-start-angle) + 93deg));
+  }
+  100% {
+    transform: translate3d(var(--particle-drift), 109vh, 0)
+      rotate(calc(var(--particle-start-angle) + 156deg));
+  }
+}
+@keyframes seasonal-leaves {
+  0% {
+    transform: translate3d(0, -4vh, 0) rotate(var(--particle-start-angle)) rotateY(0deg);
+  }
+  25% {
+    transform: translate3d(38px, 26vh, 0) rotate(calc(var(--particle-start-angle) + 70deg))
+      rotateY(55deg);
+  }
+  50% {
+    transform: translate3d(-22px, 52vh, 0) rotate(calc(var(--particle-start-angle) + 160deg))
+      rotateY(5deg);
+  }
+  75% {
+    transform: translate3d(26px, 79vh, 0) rotate(calc(var(--particle-start-angle) + 260deg))
+      rotateY(65deg);
+  }
+  100% {
+    transform: translate3d(var(--particle-drift), 109vh, 0)
+      rotate(calc(var(--particle-start-angle) + 340deg)) rotateY(10deg);
   }
 }
 @keyframes seasonal-rain {
   from {
-    transform: translate3d(0, -4vh, 0) rotate(12deg);
+    transform: translate3d(0, -4vh, 0) rotate(9deg);
   }
   to {
-    transform: translate3d(-20vw, 106vh, 0) rotate(12deg);
+    transform: translate3d(max(-12vw, -15vh), 109vh, 0) rotate(9deg);
   }
 }
 @keyframes seasonal-light {
