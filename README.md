@@ -1,10 +1,46 @@
-# Piyush Jain — engineering portfolio
+# Piyush Jain | Engineering Portfolio
 
-Recruitment-focused portfolio implemented with React, strict TypeScript, Vite, Tailwind CSS v4 and official shadcn/ui Radix components. The site is generated as static HTML and bundled assets.
+A personal engineering portfolio showcasing my work as a Software Developer and Technical Lead, with a focus on Java, Spring Boot, React, enterprise application development and legacy system modernization.
 
-## Local development
+Built with React, TypeScript and Vite, the portfolio presents professional experience, project case studies, technical skills and ongoing learning through a responsive, accessible interface. It is designed for static hosting with a reproducible build and a lightweight runtime.
 
-Use Node 24.11.1 and pnpm 10.28.2.
+> **Project status:** Implemented and locally tested. Public deployment to Cloudflare Pages is pending approval.
+
+## Features
+
+- Detailed project case studies covering technical contributions, responsibilities and technology stacks.
+- Career timeline, education, professional profiles and a downloadable résumé.
+- Grouped technical skills and an engineering lab for ongoing learning.
+- Responsive layouts, smooth section navigation and active navigation states.
+- Light and dark themes with system preference detection and persistent user settings.
+- Animated professional role introduction and subtle, calendar-based winter and autumn particles with cursor interaction and pause controls.
+- Accessible keyboard navigation, visible focus states and reduced-motion support.
+- Search-friendly static HTML, page-specific metadata, structured person data and configurable canonical URLs.
+
+## Technology stack
+
+| Area                    | Technology                                          |
+| ----------------------- | --------------------------------------------------- |
+| Frontend                | React 19, TypeScript 5.9 (strict mode)              |
+| Build tooling           | Vite 7, pnpm 10                                     |
+| Styling                 | Tailwind CSS v4, shadcn/ui, Radix UI, Lucide icons  |
+| Routing                 | React Router v7                                     |
+| State                   | React hooks, Context, local storage                 |
+| Testing                 | Vitest, React Testing Library, Playwright, axe-core |
+| Code quality            | ESLint, Prettier, TypeScript                        |
+| Continuous integration  | GitHub Actions                                      |
+| Local container runtime | Docker, unprivileged Nginx                          |
+| Planned hosting         | Cloudflare Pages (Free, static assets)              |
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 24.11.1 (see [`.node-version`](.node-version)).
+- pnpm 10.28.2.
+- Docker, if using the containerized local preview.
+
+From the repository root, enable Corepack, install pinned dependencies and start the development server.
 
 ```bash
 corepack enable
@@ -12,14 +48,97 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Visit the local URL printed by Vite. To inspect the production output:
+Open the local development URL printed by Vite. To build and preview the production assets, run the following commands.
 
 ```bash
 pnpm build
 pnpm preview
 ```
 
-## Quality checks
+The production build generates the public site in `dist/`, including the home page, five project detail pages and a custom 404 page.
+
+## Project structure
+
+```text
+portfolio/
+├── .github/workflows/     # Automated quality checks
+├── docs/                  # Product, design, architecture and validation
+├── public/                # Approved media, résumé and static hosting files
+├── scripts/               # Build-time page prerendering
+├── src/
+│   ├── app/               # Application providers and routes
+│   ├── components/
+│   │   ├── layout/        # Navigation, footer and shared layout
+│   │   ├── shared/        # Reusable portfolio components
+│   │   └── ui/            # Official shadcn/ui primitives
+│   ├── content/           # Typed profile, experience, skills and project data
+│   ├── features/          # Home page and project case studies
+│   ├── hooks/             # Theme, navigation and particle behavior
+│   ├── lib/               # Routes, metadata and utilities
+│   ├── pages/             # Not-found page
+│   ├── providers/         # Theme context and provider
+│   ├── styles/            # Design tokens and global styles
+│   ├── types/             # Portfolio content contracts
+│   ├── entry-server.tsx   # Static rendering entry point
+│   └── main.tsx           # Browser application entry point
+├── tests/                 # Unit and browser tests
+├── Dockerfile             # Multi-stage local container build
+├── nginx.conf             # Static HTTP server configuration
+└── package.json           # Dependencies and development scripts
+```
+
+### Architecture
+
+The application uses typed, locally maintained content to compose reusable React pages and components. The build combines Vite's client bundle with server-rendered HTML generated by `src/entry-server.tsx` and `scripts/prerender.mjs`. The browser handles interactivity, client navigation and preferences.
+
+```text
+Typed content → React pages → Vite build + prerendering
+                                          ↓
+                                     dist/ output
+                                          ↓
+                                Static hosting or Nginx
+```
+
+Production requires only a static file server. No backend, database, authentication service or external runtime API is required. The temporary `.prerender/` directory is a build intermediate.
+
+### Routes
+
+| URL                                                        | Purpose                                                                    |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `/`                                                        | Overview, work, experience, skills, engineering lab, education and contact |
+| `/#work`, `/#experience`, `/#skills`, `/#lab`, `/#contact` | Direct access to home page sections                                        |
+| `/work/:slug`                                              | Individual published project case study                                    |
+| Unknown URL                                                | Custom not-found page                                                      |
+
+Published case study routes are derived from the project content, keeping navigation and generated pages synchronized.
+
+## Configuration and content
+
+| File                        | Responsibility                                                |
+| --------------------------- | ------------------------------------------------------------- |
+| `src/content/profile.ts`    | Profile, résumé, portrait and professional links              |
+| `src/content/projects.ts`   | Published case studies                                        |
+| `src/content/experience.ts` | Professional experience                                       |
+| `src/content/skills.ts`     | Technical skills and learning tracks                          |
+| `src/content/education.ts`  | Academic background                                           |
+| `src/content/site.ts`       | Site metadata, navigation and verified deployment information |
+| `src/styles/index.css`      | Theme tokens, layout styles and seasonal effects              |
+
+Use the existing content contracts in `src/types/portfolio.ts` when updating or adding project entries. Only approved public content and assets belong in the repository and generated website.
+
+The downloadable résumé is sanitized to protect personal contact details. The portfolio uses the owner's approved portrait and verified professional profile links. The self-hosted Public Sans font includes its [SIL Open Font License](public/public-sans-license.txt).
+
+### Environment variables
+
+The optional environment variable is documented in [`.env.example`](.env.example).
+
+| Variable        | Description                                             |
+| --------------- | ------------------------------------------------------- |
+| `VITE_SITE_URL` | Verified canonical HTTPS origin for the production site |
+
+When the canonical URL is omitted, the build generates a non-indexable preview. A configured production build includes canonical metadata, a sitemap and crawlable `robots.txt`. Vite exposes `VITE_*` values in the client bundle, so these variables are for public configuration only.
+
+## Testing and quality
 
 ```bash
 pnpm format:check
@@ -29,50 +148,56 @@ pnpm test
 pnpm build
 pnpm exec playwright install chromium
 pnpm test:e2e
-pnpm audit --registry=https://registry.npmjs.org
 ```
 
-The Playwright suite covers navigation, keyboard behavior, persisted/system theme, responsive layouts, accessibility checks and desktop/mobile visual captures. Reference the local validation report in [docs/08-VALIDATION.md](docs/08-VALIDATION.md).
+The test suite covers typed content, navigation, direct route loading, responsive layouts, theme persistence, keyboard interactions, seasonal effects, reduced motion, résumé availability and automated accessibility checks. Visual checks include desktop and mobile layouts in both themes.
 
-## Content and structure
+**Latest local validation** confirms 6 unit tests and 22 browser tests passed, along with linting, type checking and the static and Docker builds. GitHub Actions runs repository checks on pushes and pull requests. See the [validation report](docs/08-VALIDATION.md) for details.
 
-- `src/content/` holds typed profile, career, skills, education and published project data.
-- `src/features/home/` and `src/features/work/` compose the shared layout and UI primitives.
-- `src/components/ui/` contains components generated via the official shadcn CLI.
-- `src/entry-server.tsx` and `scripts/prerender.mjs` generate the home page, each published detail page and a 404 document during the build. The browser adds client routing and interactivity.
-- `dist/` is the portable static output. Vite's server build is temporary in `.prerender/` and is excluded from deployment.
+## Docker preview
 
-New published case studies use the typed project contract and shared template. Only approved content should be added to the project data.
-
-The owner-supplied portrait, verified résumé profile links and sanitized résumé are configured in `src/content/profile.ts`. Approved media is stored in `public/images/` and `public/resume/`. The downloadable résumé has both email and telephone removed at the owner's request. The self-hosted Public Sans variable font uses the SIL Open Font License included at `public/public-sans-license.txt`.
-
-## Static hosting configuration
-
-The target is Cloudflare Pages Free. Prepare the project only after the owner has approved the content and publication.
-
-- Framework preset: React (Vite)
-- Production branch: `main`
-- Build: `pnpm build`
-- Output: `dist`
-- Node: `24.11.1` and pnpm: `10.28.2`
-- Keep the deployment static and use the free `pages.dev` address.
-- Set `VITE_SITE_URL` to the verified HTTPS canonical origin in the production environment. The build writes a sitemap and crawlable robots.txt only when this value is supplied. Unconfigured builds include noindex metadata and disallow crawling.
-- Branch preview builds should have the canonical setting omitted. Cloudflare also applies noindex headers to preview URLs by default.
-- `public/_headers` sets security and cache headers. The physical page directories and top-level `404.html` allow deep links and a real 404 on compatible hosts.
-- After approval and deployment, verify HTTPS, headers, direct case study URLs, missing routes/assets, canonical/sitemap, approved profile/resume links and both themes. Confirm the static Free plan and then set the verified hosting label in `src/content/site.ts`.
-- Keep branch protection and the check-only GitHub Actions workflow in place before enabling production builds. Roll back via the Pages deployment history if necessary.
-
-See the [Cloudflare Pages Vite guide](https://developers.cloudflare.com/pages/framework-guides/deploy-a-vite3-project/), [header configuration](https://developers.cloudflare.com/pages/configuration/headers/) and [static routing](https://developers.cloudflare.com/pages/configuration/serving-pages/).
-
-## Docker portability
-
-The multi-stage Dockerfile builds the same static assets and serves them using Nginx unprivileged on port 8080. The image versions are pinned by verified digests.
+The multi-stage Dockerfile builds the static assets with pinned Node and pnpm versions, then serves them from an unprivileged Nginx container. The image supports health checks, security headers, compressed responses, revalidated HTML and immutable caching for hashed assets.
 
 ```bash
 docker build -t piyush-portfolio:local .
 docker run --rm -p 127.0.0.1:18080:8080 piyush-portfolio:local
 ```
 
-Visit `http://127.0.0.1:18080/` and a detail URL such as `/work/fidaware`. Port 18080 avoids conflicts with other services. The runtime is non-root, HTML is revalidated, and hashed assets use immutable caching.
+Open [http://127.0.0.1:18080/](http://127.0.0.1:18080/) to review the containerized site. A direct case study URL such as `/work/fidaware` can be used to test routing. The container binds its host port to loopback for local development.
 
-The Docker image is for local portability testing. The production deployment is static Cloudflare Pages.
+## Deployment
+
+The selected production target is Cloudflare Pages Free, serving the static `dist/` output. The deployment will use the `pages.dev` address and require owner approval before publication.
+
+| Setting              | Value                                        |
+| -------------------- | -------------------------------------------- |
+| Framework preset     | React (Vite)                                 |
+| Production branch    | `main`                                       |
+| Build command        | `pnpm build`                                 |
+| Output directory     | `dist`                                       |
+| Node.js              | `24.11.1`                                    |
+| pnpm                 | `10.28.2`                                    |
+| Environment variable | `VITE_SITE_URL` (verified production origin) |
+
+The static hosting configuration includes `public/_headers` for security and cache policies and prerendered pages for direct route access. Branch previews should omit the canonical URL setting. Production release requires verifying HTTPS, routes, assets, metadata, approved content and theme behavior at the actual live URL. Docker is provided for local portability and validation.
+
+See the [deployment guide](docs/06-DEPLOYMENT.md) for full release instructions and the [Cloudflare Pages Vite guide](https://developers.cloudflare.com/pages/framework-guides/deploy-a-vite3-project/) for platform setup.
+
+## Project documentation
+
+| Document                                          | Contents                                             |
+| ------------------------------------------------- | ---------------------------------------------------- |
+| [Product requirements](docs/01-PRODUCT.md)        | Audience, scope and features                         |
+| [Content specification](docs/02-CONTENT.md)       | Verified profile and publishing rules                |
+| [Design guidelines](docs/03-DESIGN.md)            | Visual system, responsive layout and accessibility   |
+| [Technical architecture](docs/04-ARCHITECTURE.md) | Stack, component boundaries and content models       |
+| [Quality standards](docs/05-QUALITY.md)           | Testing, performance, security and acceptance checks |
+| [Deployment strategy](docs/06-DEPLOYMENT.md)      | Static hosting, verification and portability         |
+| [Implementation milestones](docs/07-EXECUTION.md) | Staged development workflow                          |
+| [Validation report](docs/08-VALIDATION.md)        | Implementation and test results                      |
+
+## Connect
+
+- [LinkedIn](https://linkedin.com/in/piyush-jain-998b7a216)
+- [GitHub](https://github.com/Piyush5527)
+- [LeetCode](https://leetcode.com/piyush5527)
