@@ -1,38 +1,45 @@
-import { experience } from '@/content/experience'
-import { SectionHeading } from '@/components/shared/SectionHeading'
+import { ArrowRight, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { experience } from '@/content/experience'
+import { profile } from '@/content/profile'
+import { Section } from '@/components/shared/Section'
 import { sectionPath } from '@/lib/routes'
 
 export function ExperienceSection() {
   return (
-    <section id="experience" tabIndex={-1} className="section-spacing">
-      <SectionHeading title="Experience" />
+    <Section id="experience" title="Experience">
       <ol>
-        <li className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-12">
-          <div className="self-start border-l-2 border-primary pl-5">
-            <p className="text-sm font-medium text-primary">{experience.period}</p>
-            <h3 className="mt-3 text-2xl font-[630] tracking-tight">{experience.company}</h3>
-            <p className="mt-2 max-w-[34ch] text-base leading-relaxed text-muted-foreground">
-              {experience.progression}
-            </p>
+        <li>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h3 className="text-xl font-[640] tracking-[-0.02em]">{experience.company}</h3>
+            <p className="text-sm font-medium text-muted-foreground">{experience.period}</p>
           </div>
-          <div>
-            <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-primary">
-              {experience.bullets.map((item) => (
-                <li key={item} className="leading-relaxed">
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <Link
-              to={sectionPath('work')}
-              className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
-            >
-              Explore the case studies
-            </Link>
-          </div>
+          <p className="mt-1 font-medium text-primary">{profile.role}</p>
+          <ol
+            aria-label="Career progression"
+            className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground"
+          >
+            {experience.progression.map((step, index) => (
+              <li key={step} className="inline-flex items-center gap-2">
+                {index > 0 && <ChevronRight className="size-3.5" aria-hidden="true" />}
+                {step}
+              </li>
+            ))}
+          </ol>
+          <ul className="mt-5 max-w-[68ch] list-disc space-y-2.5 pl-5 leading-relaxed text-muted-foreground marker:text-primary/60">
+            {experience.bullets.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <Link
+            to={sectionPath('work')}
+            className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            Explore the case studies
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </li>
       </ol>
-    </section>
+    </Section>
   )
 }

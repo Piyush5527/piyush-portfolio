@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import {
   Card,
@@ -10,48 +11,47 @@ import {
 import { cn } from '@/lib/utils'
 import { workPath } from '@/lib/routes'
 import type { Project } from '@/types/portfolio'
+import { SkillList } from './SkillList'
 
 export function ProjectCard({ project, lead = false }: { project: Project; lead?: boolean }) {
   return (
     <Card
       className={cn(
-        'relative h-full gap-5 rounded-none border-0 border-t border-border bg-transparent py-7 shadow-none transition-colors focus-within:border-primary',
+        'group relative h-full gap-5 rounded-lg p-6 shadow-none transition-colors hover:border-primary/50 focus-within:border-primary/50 sm:p-7',
         lead &&
-          'rounded-[3px] border border-border bg-muted p-6 sm:p-8 lg:grid lg:grid-cols-[1fr_1.15fr] lg:gap-x-12 lg:p-10',
+          'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:grid-rows-[1fr_auto] lg:gap-x-12 lg:p-9',
       )}
     >
-      <CardHeader className={cn('gap-3 px-0', lead && 'lg:row-span-2')}>
+      <CardHeader className={cn('gap-1.5 px-0', lead && 'lg:row-span-2 lg:content-start')}>
         <CardTitle
           className={cn(
-            'text-[1.85rem] font-[630] leading-[1.12] tracking-[-0.035em]',
-            lead && 'text-[clamp(2.2rem,4vw,3.25rem)]',
+            'text-xl font-[640] leading-tight tracking-[-0.02em]',
+            lead && 'lg:text-[1.75rem]',
           )}
         >
           <h3>{project.title}</h3>
         </CardTitle>
-        <CardDescription
-          className={cn('max-w-[35ch] text-base leading-relaxed', lead && 'text-lg')}
-        >
-          {project.summary}
-        </CardDescription>
-        <p className="mt-2 text-sm font-medium leading-relaxed text-primary">
-          {project.stack.join(' · ')}
-        </p>
+        <CardDescription className="text-base leading-relaxed">{project.summary}</CardDescription>
+        <SkillList skills={project.stack} className="mt-3" />
       </CardHeader>
       <CardContent className="flex-1 px-0">
-        <ul className="list-disc space-y-2.5 pl-5 text-[0.975rem] leading-relaxed text-muted-foreground marker:text-primary">
+        <ul className="list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground marker:text-primary/60">
           {project.contributions.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
       </CardContent>
-      <CardFooter className={cn('px-0 pt-0', lead && 'lg:col-start-2')}>
+      <CardFooter className={cn('-mb-2 px-0', lead && 'lg:col-start-2')}>
         <Link
           to={workPath(project.slug)}
-          className="inline-flex min-h-11 items-center font-semibold text-primary underline decoration-primary/30 decoration-1 underline-offset-4 hover:decoration-primary after:absolute after:inset-0"
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary after:absolute after:inset-0 after:rounded-lg"
           aria-label={'Read ' + project.title + ' case study'}
         >
           Read case study
+          <ArrowRight
+            className="size-4 transition-transform duration-150 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </Link>
       </CardFooter>
     </Card>

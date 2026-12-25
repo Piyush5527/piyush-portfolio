@@ -1,16 +1,23 @@
+import { useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { profile } from '@/content/profile'
 import { deployment } from '@/content/site'
 import { PageContainer } from './PageContainer'
 import { sectionPath } from '@/lib/routes'
 
+const subscribeNever = () => () => {}
+const currentYear = () => new Date().getFullYear()
+const prerenderedYear = () => null
+
 export function SiteFooter() {
+  // Omitted from prerendered HTML so an old build never shows or hydrates a stale year.
+  const year = useSyncExternalStore(subscribeNever, currentYear, prerenderedYear)
   return (
     <footer className="relative z-10 border-t border-border">
       <PageContainer className="flex flex-col gap-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p>
-            © {new Date().getFullYear()} {profile.name}
+            © {year} {profile.name}
           </p>
           <p className="mt-1">Built with React, TypeScript &amp; shadcn/ui.</p>
           {deployment.verified && deployment.provider && <p>Hosted on {deployment.provider}</p>}

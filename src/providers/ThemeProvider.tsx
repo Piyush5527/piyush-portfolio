@@ -1,29 +1,35 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useMemo, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import {
+  activeTheme,
   applyTheme,
-  initialTheme,
   storedTheme,
   systemTheme,
   themeContext,
   themeKey,
+  type Theme,
 } from './theme-context'
 
+const prerenderedTheme = (): Theme => 'light'
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState(initialTheme)
   const explicitPreference = useRef(false)
-  useEffect(() => {
-    applyTheme(theme)
-  }, [theme])
-  useEffect(() => {
+  const notify = useRef<() => void>(() => {})
+
+  const subscribe = useCallback((onChange: () => void) => {
     const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const update = () => {
-      if (!explicitPreference.current && !storedTheme()) setTheme(systemTheme())
+    const followSystem = () => {
+      if (explicitPreference.current || storedTheme()) return
+      applyTheme(systemTheme())
+      onChange()
     }
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
+    notify.current = onChange
+    media.addEventListener('change', followSystem)
+    return () => media.removeEventListener('change', followSystem)
   }, [])
-  function toggleTheme() {
-    const next = theme === 'dark' ? 'light' : 'dark'
+  const theme = useSyncExternalStore(subscribe, activeTheme, prerenderedTheme)
+
+  const toggleTheme = useCallback(() => {
+    const next = activeTheme() === 'dark' ? 'light' : 'dark'
     explicitPreference.current = true
     try {
       localStorage.setItem(themeKey, next)
@@ -31,7 +37,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       /* Preference still applies to this session. */
     }
     applyTheme(next)
-    setTheme(next)
-  }
-  return <themeContext.Provider value={{ theme, toggleTheme }}>{children}</themeContext.Provider>
+    notify.current()
+  }, [])
+
+  const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme])
+  return <themeContext.Provider value={value}>{children}</themeContext.Provider>
 }

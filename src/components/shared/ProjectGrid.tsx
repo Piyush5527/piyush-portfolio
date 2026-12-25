@@ -4,7 +4,7 @@ import type { Project } from '@/types/portfolio'
 export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
   const [lead, ...remaining] = projects
   return (
-    <div className="grid gap-4 md:grid-cols-2 md:gap-x-12 md:gap-y-8">
+    <div className="grid gap-5 md:grid-cols-2">
       {lead && (
         <div className="md:col-span-2">
           <ProjectCard project={lead} lead />

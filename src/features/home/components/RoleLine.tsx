@@ -1,15 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Pause, Play } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 
 const roles = ['Developer', 'DevOps', 'Technical Lead', 'Learner'] as const
 
 export function RoleLine() {
   const [text, setText] = useState<string>(roles[0])
-  const [paused, setPaused] = useState(false)
 
   useEffect(() => {
-    if (paused) return
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let timer: ReturnType<typeof setTimeout>
     let role = 0
@@ -46,10 +42,10 @@ export function RoleLine() {
       clearTimeout(timer)
       motion.removeEventListener('change', reset)
     }
-  }, [paused])
+  }, [])
 
   return (
-    <div className="mt-1 flex flex-wrap items-center gap-x-2 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+    <div className="mt-2 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
       <span className="sr-only">
         I am a developer, technical lead, DevOps enthusiast and learner.
       </span>
@@ -63,18 +59,6 @@ export function RoleLine() {
           </span>
         </span>
       </span>
-      <Button
-        variant="ghost"
-        size="icon"
-        className="size-11 text-muted-foreground motion-reduce:hidden"
-        aria-label={paused ? 'Resume role animation' : 'Pause role animation'}
-        onClick={() => {
-          if (paused) setText(roles[0])
-          setPaused(!paused)
-        }}
-      >
-        {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-      </Button>
     </div>
   )
 }

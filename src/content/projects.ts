@@ -237,3 +237,5 @@ export const projects = [
 ] satisfies readonly Project[]
 
 export const publishedProjects: readonly Project[] = projects.filter((project) => project.published)
+export const featuredProjects = publishedProjects.filter((project) => project.featured)
+export const additionalProjects = publishedProjects.filter((project) => !project.featured)

@@ -19,21 +19,23 @@ export function SiteHeader({
   const { pathname } = useLocation()
   const active = useActiveSection(pathname === '/')
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
-      <PageContainer className="flex min-h-[68px] flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+      <PageContainer className="flex min-h-16 flex-wrap items-center justify-between gap-x-3 gap-y-1 py-1.5">
         <Link
           to="/"
-          className="inline-flex min-h-[44px] min-w-0 flex-1 items-center text-lg font-[680] tracking-[-0.035em]"
+          className="inline-flex min-h-[44px] min-w-0 flex-1 items-center text-base font-[680] tracking-[-0.02em]"
         >
           {profile.name}
         </Link>
         <div className="flex shrink-0 items-center gap-1 lg:gap-6">
           <DesktopNav active={active} />
-          {showParticlesControl && (
-            <ParticleToggle paused={particlesPaused} onToggle={onToggleParticles} />
-          )}
-          <ThemeToggle />
-          <MobileNav />
+          <div className="flex items-center lg:-mr-3 lg:border-l lg:border-border lg:pl-3">
+            {showParticlesControl && (
+              <ParticleToggle paused={particlesPaused} onToggle={onToggleParticles} />
+            )}
+            <ThemeToggle />
+            <MobileNav />
+          </div>
         </div>
       </PageContainer>
     </header>

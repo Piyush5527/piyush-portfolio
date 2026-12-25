@@ -45,8 +45,8 @@ Management application for AC servicing, staff assignments and maintenance payme
 
 ## Skill taxonomy
 Primary: Java, Spring Boot, React (JS/TS), TypeScript, REST APIs, SQL.
-Additional: C#, JavaScript, ASP.NET Core, Laravel, Angular, Flutter, SQL and NoSQL databases, JWT, Git, Postman, Linux, Grafana, Docker; Vue.js evidenced by CareBuzz.
-Learning: Kubernetes (basic, from CV); GitOps/Argo CD, Helm, Istio Ambient Mesh and OCI networking (personal learning, validate scope). Mention MySQL/PostgreSQL, Maven, Keycloak, GitLab CI, Tailwind v4, shadcn, TanStack Query, Vitest/MSW where backed by the user's experience and approved, not as unsupported resume claims. Avoid claiming expert status.
+Additional: C#, JavaScript, ASP.NET Core, Laravel, Angular, Flutter, SQL and NoSQL databases, JWT, Git, Postman, Linux, Grafana, Docker, Kubernetes (basic, from CV; moved from learning at the owner's request, 25 Dec 2026); Vue.js evidenced by CareBuzz.
+Learning: GCP and OCI; GitOps/Argo CD, Helm, Istio Ambient Mesh and OCI networking (personal learning, validate scope). Mention MySQL/PostgreSQL, Maven, Keycloak, GitLab CI, Tailwind v4, shadcn, TanStack Query, Vitest/MSW where backed by the user's experience and approved, not as unsupported resume claims. Avoid claiming expert status.
 
 ## Engineering lab — draft, not automatically public
 - GitOps learning: React deployment on OCI Kubernetes, Helm charts, Argo CD, self-healing/auto-sync exploration. Show diagram of Git -> Argo CD -> cluster and real tested repo link when provided. Mark “Learning project”; verify specifics.

@@ -23,7 +23,7 @@ export function ActionLink({
       asChild
       variant={variant}
       className={cn(
-        'h-auto min-h-12 min-w-0 max-w-full whitespace-normal rounded-[4px] px-4 py-3 text-sm font-semibold',
+        'h-auto min-h-11 min-w-0 max-w-full whitespace-normal rounded-md px-5 py-2.5 text-sm font-semibold',
         className,
       )}
     >

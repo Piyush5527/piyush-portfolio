@@ -33,46 +33,46 @@
 
 :root {
   --radius: 0.5rem;
-  --background: #f6f8fa;
-  --foreground: #1c2938;
+  --background: #fafbfc;
+  --foreground: #111c27;
   --card: #ffffff;
-  --card-foreground: #1c2938;
+  --card-foreground: #111c27;
   --popover: #ffffff;
-  --popover-foreground: #1c2938;
-  --primary: #205972;
+  --popover-foreground: #111c27;
+  --primary: #1b5470;
   --primary-foreground: #ffffff;
-  --secondary: #e4edf3;
-  --secondary-foreground: #27465a;
-  --muted: #eaf0f4;
-  --muted-foreground: #4d5e6d;
-  --accent: #dceaf1;
-  --accent-foreground: #20485d;
+  --secondary: #eef2f5;
+  --secondary-foreground: #2b3f4e;
+  --muted: #f1f4f7;
+  --muted-foreground: #4b5a68;
+  --accent: #e6eef3;
+  --accent-foreground: #1b4559;
   --destructive: #a52626;
-  --border: #d1dae2;
+  --border: #dfe5ea;
   --input: #718494;
-  --ring: #205972;
+  --ring: #1b5470;
   color-scheme: light;
 }
 
 .dark {
-  --background: #121b25;
-  --foreground: #edf3f8;
-  --card: #1c2936;
-  --card-foreground: #edf3f8;
-  --popover: #1c2936;
-  --popover-foreground: #edf3f8;
-  --primary: #91cbe3;
-  --primary-foreground: #142b3b;
-  --secondary: #273c4d;
-  --secondary-foreground: #e2edf4;
-  --muted: #202e3c;
-  --muted-foreground: #bac9d5;
-  --accent: #30495c;
-  --accent-foreground: #bde4f5;
+  --background: #0f161d;
+  --foreground: #e9eef3;
+  --card: #151e27;
+  --card-foreground: #e9eef3;
+  --popover: #1a2530;
+  --popover-foreground: #e9eef3;
+  --primary: #8cc5de;
+  --primary-foreground: #0e2431;
+  --secondary: #1e2a35;
+  --secondary-foreground: #d5dfe7;
+  --muted: #18222c;
+  --muted-foreground: #a5b3c0;
+  --accent: #223240;
+  --accent-foreground: #c3e3f1;
   --destructive: #ff8c86;
-  --border: #37495a;
+  --border: #27333f;
   --input: #8296a7;
-  --ring: #91cbe3;
+  --ring: #8cc5de;
   color-scheme: dark;
 }
 
@@ -105,7 +105,7 @@
     @apply bg-primary/20 text-foreground;
   }
   .section-spacing {
-    @apply border-t border-border py-10 sm:py-14 lg:py-16;
+    @apply border-t border-border py-12 sm:py-14 lg:py-16;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,55 +1,66 @@
-import { ArrowDown, Download, MapPin } from 'lucide-react'
+import { ArrowDown, Download } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { profile } from '@/content/profile'
 import { ActionLink } from '@/components/shared/ActionLink'
+import { cn } from '@/lib/utils'
 import { sectionPath } from '@/lib/routes'
+import { HeroFacts } from './HeroFacts'
 import { RoleLine } from './RoleLine'
 
+const profileLinkClass =
+  'inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground underline-offset-4 hover:text-primary hover:underline'
+
 export function HeroSection() {
+  const { portrait } = profile
   return (
-    <section aria-labelledby="hero-heading" className="py-8 sm:py-12 lg:py-14">
+    <section aria-labelledby="hero-heading" className="pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20">
       <div
-        className={
-          profile.portrait
-            ? 'grid items-center gap-8 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-12'
-            : 'max-w-4xl'
-        }
+        className={cn(
+          'grid gap-x-5 gap-y-6',
+          portrait &&
+            'grid-cols-[minmax(0,1fr)_96px] md:grid-cols-[minmax(0,1fr)_minmax(0,320px)] md:grid-rows-[auto_1fr] md:gap-x-12 lg:gap-x-20',
+        )}
       >
-        <div className="min-w-0">
-          <div className="mb-5 flex flex-col gap-1 sm:mb-7">
-            <p className="text-xl font-semibold tracking-tight text-foreground">{profile.name}</p>
-            <p className="text-sm font-medium text-primary sm:text-base">{profile.role}</p>
-            <RoleLine />
-          </div>
+        <div className="min-w-0 self-center md:self-end">
+          <p className="text-lg font-semibold tracking-tight">{profile.name}</p>
+          <p className="mt-0.5 text-sm font-medium text-primary sm:text-base">{profile.role}</p>
+          <RoleLine />
+        </div>
+        {portrait && (
+          <img
+            src={portrait.src}
+            srcSet={portrait.srcSet}
+            sizes="(min-width: 768px) 320px, 96px"
+            width={portrait.width}
+            height={portrait.height}
+            alt={'Portrait of ' + profile.name}
+            fetchPriority="high"
+            className="aspect-[4/5] w-full self-center rounded-lg border border-border bg-muted object-cover md:row-span-2"
+          />
+        )}
+        <div className={cn('min-w-0', portrait && 'col-span-2 md:col-span-1')}>
           <h1
             id="hero-heading"
-            className="max-w-[15em] text-[clamp(2.08rem,6.5vw,4.15rem)] font-[630] leading-[1.08] tracking-[-0.04em] md:text-[clamp(2.45rem,4.2vw,4.15rem)] md:tracking-[-0.045em] md:text-balance"
+            className="max-w-[16em] text-[clamp(2.1rem,4.6vw,3.5rem)] font-[640] leading-[1.1] tracking-[-0.035em] text-balance"
           >
             {profile.headline}
           </h1>
-          <p className="mt-5 max-w-[59ch] text-base leading-[1.7] text-muted-foreground sm:mt-6 sm:text-lg">
+          <p className="mt-5 max-w-[60ch] text-base leading-[1.7] text-muted-foreground sm:text-lg">
             {profile.summary}
           </p>
-          <p className="mt-5 flex items-center gap-2 text-sm font-medium text-muted-foreground">
-            <MapPin className="size-4 shrink-0 text-primary" aria-hidden="true" />
-            {profile.location}
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-2.5">
-            <ActionLink to={sectionPath('work')} className="px-5">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <ActionLink to={sectionPath('work')}>
               View my work <ArrowDown aria-hidden="true" />
             </ActionLink>
             {profile.resume && (
-              <ActionLink to={profile.resume} download variant="outline" className="px-5">
+              <ActionLink to={profile.resume} download variant="outline">
                 <Download aria-hidden="true" />
                 Download résumé
               </ActionLink>
             )}
           </div>
-          <nav aria-label="Professional profiles" className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-            <Link
-              to={sectionPath('contact')}
-              className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline"
-            >
+          <nav aria-label="Professional profiles" className="mt-3 flex flex-wrap gap-x-6">
+            <Link to={sectionPath('contact')} className={profileLinkClass}>
               Contact
             </Link>
             {profile.links.map((link) => (
@@ -58,30 +69,15 @@ export function HeroSection() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
+                className={profileLinkClass}
               >
                 {link.label}
               </a>
             ))}
           </nav>
         </div>
-        {profile.portrait && (
-          <figure className="relative mx-auto w-full max-w-[420px] self-center md:mx-0 md:justify-self-end">
-            <div className="overflow-hidden rounded-[3px] bg-muted">
-              <img
-                src={profile.portrait.src}
-                srcSet={profile.portrait.srcSet}
-                sizes="(min-width: 1024px) 420px, (min-width: 768px) 40vw, (min-width: 460px) 420px, calc(100vw - 40px)"
-                width={profile.portrait.width}
-                height={profile.portrait.height}
-                alt={'Portrait of ' + profile.name}
-                fetchPriority="high"
-                className="block aspect-[4/5] w-full object-cover"
-              />
-            </div>
-          </figure>
-        )}
       </div>
+      <HeroFacts />
     </section>
   )
 }

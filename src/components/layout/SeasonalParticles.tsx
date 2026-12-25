@@ -10,7 +10,6 @@ function seededFraction(seed: number) {
 export function SeasonalParticles({ paused, season }: { paused: boolean; season: Season }) {
   const layer = useRef<HTMLDivElement>(null)
   useParticleInteraction(layer, paused)
-  if (typeof window === 'undefined') return null
   const count = season === 'autumn' ? 18 : 28
 
   return (

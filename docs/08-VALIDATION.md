@@ -1,5 +1,12 @@
 # Local implementation and validation — 21 Dec 2026
 
+## Professional design and performance refinement — 25 Dec 2026
+
+- Unified the visual system: one corner radius, one card treatment, a calmer type scale and refined neutral tokens in both themes. Home sections share one `Section` component with a side heading rail on wide screens. The hero has a smaller portrait and a factual summary strip built from existing content. Case studies keep project facts in a sticky side panel. Public copy, routes and interactions are retained.
+- At the owner's request, the role text pause button was removed (the animation still stops under reduced motion) and Kubernetes moved from learning to the known tools, leaving GCP and OCI as current learning.
+- Prerendered pages now hydrate in place instead of being discarded and rendered again. Theme, season and year use hydration-safe snapshots. The portrait preload moved to the document head, and framework code is split into a separately cached chunk.
+- Formatting, lint, typecheck, 6 unit tests, 23 Playwright tests (including axe in both themes and a new hydration check) and the static build passed. Local Chromium layout shift was at most 0.0009. Docker and Lighthouse were not rerun for this change.
+
 ## Seasonal atmosphere and skills update — 22 Dec 2026
 
 - Subtle decorative CSS particles follow the local calendar: winter snow (December–February), summer sunlight (March–May), rainy season (June–September) and autumn leaves (October–November). The header sparkle button pauses and hides the particles, remembers the preference locally, and respects reduced motion. Particle positions are distributed deterministically and no animation library or network request is required.

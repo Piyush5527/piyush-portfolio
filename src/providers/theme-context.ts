@@ -16,7 +16,11 @@ export function systemTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 export function initialTheme(): Theme {
-  return typeof window === 'undefined' ? 'light' : (storedTheme() ?? systemTheme())
+  return storedTheme() ?? systemTheme()
+}
+/** The root class set before first paint is the source of truth for the active theme. */
+export function activeTheme(): Theme {
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
 export function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle('dark', theme === 'dark')

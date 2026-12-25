@@ -14,6 +14,8 @@ const escape = (value) =>
     .replaceAll('"', '&quot;')
 for (const path of [...publicPaths, '/404']) {
   const { html, metadata, person } = render(path)
+  // React emits image preloads beside the markup; they are only useful early, in the head.
+  const imagePreloads = html.match(/<link rel="preload"[^>]*>/g) ?? []
   const tags = [
     ...(mainFont
       ? [
@@ -22,6 +24,7 @@ for (const path of [...publicPaths, '/404']) {
             '" as="font" type="font/woff2" crossorigin>',
         ]
       : []),
+    ...imagePreloads,
     '<title>' + escape(metadata.title) + '</title>',
     '<meta name="description" content="' + escape(metadata.description) + '">',
     '<meta property="og:title" content="' + escape(metadata.title) + '">',
@@ -37,13 +40,13 @@ for (const path of [...publicPaths, '/404']) {
       JSON.stringify(person).replaceAll('<', '\\u003c') +
       '</script>',
   ].join('\n    ')
-  const body = html.replace(
-    /<title>.*?<\/title>|<meta (?:name="(?:description|robots)"|property="og:[^"]+")[^>]*\/>|<link rel="canonical"[^>]*\/>/g,
-    '',
-  )
+  const body = html.replace(/<link rel="preload"[^>]*>/g, '')
   const result = template
     .replace('<!--page-metadata-->', tags)
-    .replace('<div id="root"></div>', '<div id="root">' + body + '</div>')
+    .replace(
+      '<div id="root"></div>',
+      '<div id="root" data-prerendered="' + path + '">' + body + '</div>',
+    )
   const destination = path === '/404' ? 'dist/404.html' : join('dist', path.slice(1), 'index.html')
   await mkdir(dirname(destination), { recursive: true })
   await writeFile(destination, result)

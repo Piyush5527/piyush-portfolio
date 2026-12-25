@@ -152,7 +152,7 @@ pnpm test:e2e
 
 The test suite covers typed content, navigation, direct route loading, responsive layouts, theme persistence, keyboard interactions, seasonal effects, reduced motion, résumé availability and automated accessibility checks. Visual checks include desktop and mobile layouts in both themes.
 
-**Latest local validation** confirms 6 unit tests and 22 browser tests passed, along with linting, type checking and the static and Docker builds. GitHub Actions runs repository checks on pushes and pull requests. See the [validation report](docs/08-VALIDATION.md) for details.
+**Latest local validation** confirms 6 unit tests and 23 browser tests passed, along with linting, type checking and the static and Docker builds. GitHub Actions runs repository checks on pushes and pull requests. See the [validation report](docs/08-VALIDATION.md) for details.
 
 ## Docker preview
 

@@ -1,20 +1,19 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import { seasonForMonth } from '@/lib/season'
 
 const currentSeason = () => seasonForMonth(new Date().getMonth())
+// The visitor's date is unknown while prerendering, so the static HTML has no season.
+const prerenderedSeason = () => null
+
+function subscribe(onChange: () => void) {
+  const timer = window.setInterval(onChange, 60_000)
+  window.addEventListener('focus', onChange)
+  return () => {
+    window.clearInterval(timer)
+    window.removeEventListener('focus', onChange)
+  }
+}
 
 export function useCalendarSeason() {
-  const [season, setSeason] = useState(currentSeason)
-
-  useEffect(() => {
-    const refresh = () => setSeason(currentSeason())
-    const timer = window.setInterval(refresh, 60_000)
-    window.addEventListener('focus', refresh)
-    return () => {
-      window.clearInterval(timer)
-      window.removeEventListener('focus', refresh)
-    }
-  }, [])
-
-  return season
+  return useSyncExternalStore(subscribe, currentSeason, prerenderedSeason)
 }

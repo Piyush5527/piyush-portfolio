@@ -42,7 +42,7 @@ test('mobile menu and system preference with reduced motion', async ({ page }) =
   await expect(page.getByRole('dialog')).not.toBeVisible()
 })
 
-test('section navigation scrolls smoothly and role animation can be paused', async ({ page }) => {
+test('section navigation scrolls smoothly and role text has no pause button', async ({ page }) => {
   await page.goto('/')
   await page.evaluate(() => {
     const scroll = Element.prototype.scrollIntoView
@@ -52,8 +52,7 @@ test('section navigation scrolls smoothly and role animation can be paused', asy
       scroll.call(this, options)
     }
   })
-  await page.getByRole('button', { name: 'Pause role animation' }).click()
-  await expect(page.getByRole('button', { name: 'Resume role animation' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /role animation/ })).toHaveCount(0)
   await page
     .getByRole('navigation', { name: 'Main navigation' })
     .getByRole('link', { name: 'Skills' })
@@ -189,6 +188,10 @@ test('skills display the core stack, additional groups and learning tracks', asy
   }
   for (const name of ['Java', 'React', 'Docker', 'Kubernetes', 'GCP', 'OCI'])
     await expect(skills.getByText(name, { exact: true })).toBeVisible()
+  const learning = skills
+    .getByRole('heading', { name: 'Currently learning', exact: true })
+    .locator('xpath=following-sibling::ul/li')
+  await expect(learning).toHaveText(['GCP', 'OCI'])
 })
 
 test('portrait and sanitized résumé are available with the supplied profile links', async ({
@@ -272,4 +275,33 @@ test('axe checks homepage and case study in both themes', async ({ page }) => {
       expect(results.violations).toEqual([])
     }
   }
+})
+test('prerendered pages hydrate in place without errors in both themes', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  // Trailing slashes load each page's own HTML; vite preview otherwise falls back to the homepage.
+  // Tag the static markup before the app module runs. Hydration keeps the node; a re-render drops it.
+  await page.addInitScript(() => {
+    document.addEventListener('readystatechange', () => {
+      if (document.readyState === 'interactive')
+        document.querySelector('h1')?.setAttribute('data-static', '')
+    })
+  })
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme })
+    for (const path of ['/', '/work/fidaware/', '/work/carebuzz/']) {
+      await page.goto(path)
+      await expect(
+        page.getByRole('button', {
+          name: colorScheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+        }),
+      ).toBeVisible()
+      await expect(page.locator('footer')).toContainText(String(new Date().getFullYear()))
+      await expect(page.locator('h1[data-static]')).toHaveCount(1)
+    }
+  }
+  expect(errors).toEqual([])
 })
